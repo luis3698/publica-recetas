@@ -1,0 +1,319 @@
+/* ==========================================================================
+   Publica Recetas — Sistema de diseño global
+   Tokens de color, tipografía, utilidades y overrides de Ant Design.
+   Tema claro/oscuro controlado por el atributo data-theme en <html>.
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap');
+
+:root {
+  /* Marca */
+  --brand: #f79f1b;
+  --brand-600: #e88b10;
+  --brand-700: #c9760a;
+  --brand-soft: #fff3e0;
+  --brand-contrast: #241a06;
+
+  --ink: #242636;
+  --ink-2: #2f3145;
+
+  /* Superficies (claro) */
+  --bg: #f5f6fa;
+  --bg-grad: radial-gradient(1200px 600px at 80% -10%, #fff1dc 0%, rgba(255,241,220,0) 55%), var(--bg);
+  --surface: #ffffff;
+  --surface-2: #f1f3f8;
+  --surface-hover: #f7f8fc;
+  --border: #e7e9f0;
+  --border-strong: #d7dae4;
+
+  --text: #1e2130;
+  --text-muted: #666d7d;
+  --text-soft: #9aa0ad;
+  --on-brand: #241a06;
+
+  /* Estados */
+  --danger: #ef4444;
+  --danger-soft: #fee2e2;
+  --success: #16a34a;
+  --like: #ff4d6d;
+
+  /* Sombra / radios */
+  --shadow-sm: 0 1px 2px rgba(16,24,40,.06), 0 1px 3px rgba(16,24,40,.08);
+  --shadow-md: 0 6px 20px rgba(16,24,40,.09);
+  --shadow-lg: 0 18px 44px rgba(16,24,40,.16);
+  --ring: 0 0 0 3px rgba(247,159,27,.28);
+
+  --radius-sm: 10px;
+  --radius: 16px;
+  --radius-lg: 22px;
+  --radius-pill: 999px;
+
+  --header-h: 66px;
+  --maxw: 1180px;
+
+  --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
+
+  --t-fast: .15s ease;
+  --t: .25s cubic-bezier(.4, 0, .2, 1);
+}
+
+:root[data-theme='dark'] {
+  --bg: #14151c;
+  --bg-grad: radial-gradient(1200px 600px at 80% -10%, rgba(247,159,27,.10) 0%, rgba(247,159,27,0) 55%), var(--bg);
+  --surface: #1d1f28;
+  --surface-2: #262935;
+  --surface-hover: #242734;
+  --border: #2d3040;
+  --border-strong: #3a3e50;
+
+  --text: #e9ebf1;
+  --text-muted: #a7adba;
+  --text-soft: #767d8c;
+  --ink: #12131a;
+  --ink-2: #191b24;
+  --brand-soft: #33270f;
+
+  --shadow-sm: 0 1px 2px rgba(0,0,0,.4);
+  --shadow-md: 0 8px 24px rgba(0,0,0,.45);
+  --shadow-lg: 0 20px 50px rgba(0,0,0,.55);
+  --danger-soft: #3a1d1d;
+}
+
+/* --------------------------------------------------------------- base ---- */
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  color: var(--text);
+  background: var(--bg-grad);
+  background-attachment: fixed;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color var(--t), color var(--t);
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  color: var(--text);
+  line-height: 1.15;
+  margin: 0 0 .4em;
+  letter-spacing: -.01em;
+}
+
+a { color: inherit; text-decoration: none; }
+
+img { max-width: 100%; }
+
+::selection { background: var(--brand); color: var(--on-brand); }
+
+/* ----------------------------------------------------------- layout ---- */
+.container {
+  width: 100%;
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.page {
+  min-height: calc(100vh - var(--header-h));
+  padding: 34px 0 64px;
+}
+
+.section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+.section-head h1 { font-size: clamp(1.7rem, 3vw, 2.4rem); margin: 0; }
+.section-head p { margin: 6px 0 0; color: var(--text-muted); }
+
+.eyebrow {
+  display: inline-block;
+  font-family: var(--font-sans);
+  font-size: .74rem;
+  font-weight: 700;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--brand-700);
+  margin-bottom: 10px;
+}
+:root[data-theme='dark'] .eyebrow { color: var(--brand); }
+
+/* Cuadrícula de recetas */
+.recipe-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+  gap: 22px;
+}
+
+/* ---------------------------------------------------------- botones ---- */
+.btn {
+  --btn-bg: var(--surface);
+  --btn-fg: var(--text);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font: 600 .93rem/1 var(--font-sans);
+  padding: 11px 18px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-strong);
+  background: var(--btn-bg);
+  color: var(--btn-fg);
+  cursor: pointer;
+  transition: transform var(--t-fast), box-shadow var(--t), background var(--t), border-color var(--t);
+  white-space: nowrap;
+}
+.btn:hover { transform: translateY(-1px); box-shadow: var(--shadow-sm); }
+.btn:active { transform: translateY(0); }
+.btn:focus-visible { outline: none; box-shadow: var(--ring); }
+.btn:disabled { opacity: .55; cursor: not-allowed; transform: none; box-shadow: none; }
+
+.btn-primary {
+  --btn-bg: linear-gradient(135deg, var(--brand) 0%, var(--brand-600) 100%);
+  --btn-fg: var(--on-brand);
+  border-color: transparent;
+  box-shadow: 0 6px 16px rgba(247,159,27,.32);
+}
+.btn-primary:hover { box-shadow: 0 10px 22px rgba(247,159,27,.42); }
+
+.btn-ghost { --btn-bg: transparent; border-color: var(--border-strong); }
+.btn-danger { --btn-bg: transparent; --btn-fg: var(--danger); border-color: var(--danger); }
+.btn-danger:hover { --btn-bg: var(--danger); --btn-fg: #fff; }
+.btn-block { width: 100%; }
+.btn-sm { padding: 8px 13px; font-size: .84rem; }
+
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px; height: 40px;
+  border-radius: 50%;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+  transition: all var(--t-fast);
+}
+.icon-btn:hover { background: var(--surface-hover); transform: translateY(-1px); box-shadow: var(--shadow-sm); }
+
+/* -------------------------------------------------------- superficies -- */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+}
+
+/* Chips / badges */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: var(--radius-pill);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  font-size: .8rem;
+  font-weight: 500;
+}
+.chip-brand { background: var(--brand-soft); border-color: transparent; color: var(--brand-700); font-weight: 600; }
+:root[data-theme='dark'] .chip-brand { color: var(--brand); }
+
+/* Etiqueta flotante sobre imágenes */
+.badge-float {
+  position: absolute;
+  top: 12px; left: 12px;
+  padding: 5px 12px;
+  border-radius: var(--radius-pill);
+  background: rgba(255,255,255,.92);
+  color: var(--ink);
+  font-size: .74rem;
+  font-weight: 700;
+  letter-spacing: .02em;
+  backdrop-filter: blur(6px);
+  box-shadow: var(--shadow-sm);
+}
+
+/* Estados de carga (skeleton) */
+.skeleton {
+  background: linear-gradient(100deg, var(--surface-2) 30%, var(--surface-hover) 50%, var(--surface-2) 70%);
+  background-size: 200% 100%;
+  animation: shimmer 1.3s infinite linear;
+  border-radius: var(--radius-sm);
+}
+@keyframes shimmer { to { background-position: -200% 0; } }
+
+/* Texto multilínea recortado */
+.clamp-2 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.clamp-3 { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+
+.text-muted { color: var(--text-muted); }
+
+/* ==========================================================================
+   Overrides de Ant Design Vue para alinear con la marca
+   ========================================================================== */
+.ant-btn-primary {
+  background: linear-gradient(135deg, var(--brand) 0%, var(--brand-600) 100%) !important;
+  border-color: transparent !important;
+  color: var(--on-brand) !important;
+  border-radius: var(--radius-pill) !important;
+  box-shadow: 0 6px 16px rgba(247,159,27,.3) !important;
+  font-weight: 600;
+}
+.ant-btn { border-radius: var(--radius-pill) !important; }
+
+.ant-input,
+.ant-input-affix-wrapper,
+.ant-input-password,
+.ant-select-selector,
+.ant-input-number,
+textarea.ant-input {
+  border-radius: var(--radius-sm) !important;
+  background: var(--surface) !important;
+  border-color: var(--border-strong) !important;
+  color: var(--text) !important;
+}
+.ant-input::placeholder, textarea.ant-input::placeholder { color: var(--text-soft) !important; }
+.ant-input-affix-wrapper:focus-within,
+.ant-input:focus,
+.ant-select-focused .ant-select-selector {
+  box-shadow: var(--ring) !important;
+  border-color: var(--brand) !important;
+}
+
+.ant-form-item-label > label { color: var(--text) !important; font-weight: 600; }
+.ant-card { border-radius: var(--radius) !important; }
+
+/* Dark mode para componentes Ant usados en formularios y menús */
+:root[data-theme='dark'] .ant-input,
+:root[data-theme='dark'] .ant-input-affix-wrapper,
+:root[data-theme='dark'] .ant-input-password,
+:root[data-theme='dark'] .ant-select-selector,
+:root[data-theme='dark'] textarea.ant-input {
+  background: var(--surface-2) !important;
+  color: var(--text) !important;
+}
+:root[data-theme='dark'] .ant-select-dropdown,
+:root[data-theme='dark'] .ant-dropdown-menu {
+  background: var(--surface-2) !important;
+}
+:root[data-theme='dark'] .ant-select-item,
+:root[data-theme='dark'] .ant-select-selection-item { color: var(--text) !important; }
+:root[data-theme='dark'] .ant-select-item-option-active { background: var(--surface-hover) !important; }
+:root[data-theme='dark'] .ant-input-password-icon,
+:root[data-theme='dark'] .ant-select-arrow { color: var(--text-muted) !important; }
+:root[data-theme='dark'] .ant-tag { background: var(--surface-2) !important; border-color: var(--border) !important; color: var(--text) !important; }
+
+/* Transición suave al cambiar de tema */
+.theme-anim, .theme-anim * {
+  transition: background-color var(--t), border-color var(--t), color var(--t) !important;
+}
