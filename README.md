@@ -3,6 +3,7 @@
 Aplicación web para descubrir, crear y compartir recetas de cocina. El frontend está hecho con **Vue 3 + Vite + Pinia + Ant Design Vue**, y el backend con **Express + SQLite** (autenticación JWT, subida de imágenes y base de datos relacional).
 
 > 📋 El historial cronológico de cambios del proyecto está en [SEGUIMIENTO.md](SEGUIMIENTO.md).
+> 📕 El **Manual de Funcionalidad** completo (PDF, 60 páginas, con capturas reales) está en [docs/Manual-Funcionalidad-PublicaRecetas.pdf](docs/Manual-Funcionalidad-PublicaRecetas.pdf).
 > ℹ️ Hasta julio de 2026 el proyecto usaba Firebase (Firestore/Auth/Storage); fue migrado a un backend propio con SQL. Ver la bitácora para los detalles.
 
 ## Características Principales 🌟

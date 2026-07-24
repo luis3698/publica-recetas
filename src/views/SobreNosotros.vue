@@ -137,7 +137,7 @@
 
 <style scoped>
 /* Estilos generales */
-body {
+.ag-maecenas-block {
     font-size: 18px;
     color: #53545a;
 }
@@ -249,6 +249,7 @@ body {
     left: 0;
     border-radius: 50%;
     transform: translateY(-50%);
+    background-color: #f79f1b;
 }
 
 /* Imagen del artículo */
