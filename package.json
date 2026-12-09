@@ -11,7 +11,7 @@
     "dev:full": "concurrently -k \"npm:server\" \"npm:dev\""
   },
   "dependencies": {
-    "@ant-design/icons-vue": "^6.1.0",
+    "@ant-design/icons-vue": "^7.0.1",
     "ant-design-vue": "^3.2.20",
     "bcryptjs": "^2.4.3",
     "cors": "^2.8.5",
