@@ -5,6 +5,10 @@ Aplicación web para descubrir, crear y compartir recetas de cocina. El frontend
 > 📕 El **Manual de Funcionalidad** completo (PDF, 60 páginas, con capturas reales) está en [docs/Manual-Funcionalidad-PublicaRecetas.pdf](docs/Manual-Funcionalidad-PublicaRecetas.pdf).
 > ℹ️ Hasta julio de 2026 el proyecto usaba Firebase (Firestore/Auth/Storage); fue migrado a un backend propio con SQL.
 
+## Captura
+
+![Muro de recetas de Publica Recetas](docs/captura-muro.png)
+
 ## Características Principales 🌟
 
 - **Registro y login** 📝 — cuentas con email y contraseña (hash bcrypt + tokens JWT).
